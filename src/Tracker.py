@@ -52,6 +52,7 @@ def valid_month(month):
         datetime.strptime(month, "%Y-%m")
         return len(month) == 7
     except ValueError:
+<<<<<<< HEAD
         return False
 def add_month_record(records):
     month = input("Month (YYYY-MM, e.g. 2026-11): ").strip()
@@ -97,3 +98,6 @@ def analyze(record):
     return {"total": total, "balance": balance, "savings_pct": balance_pct,
             "category_totals": category_totals, "extra": overspend,
             "suggestion": round(suggestion, 2)}    
+=======
+        return False
+>>>>>>> 6a6c96fb5cf37b43e9449ddf026ae948f7b12856
