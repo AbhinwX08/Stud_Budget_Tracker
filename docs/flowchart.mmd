@@ -1,0 +1,68 @@
+%% Monthly Expense Tracker — vertical top-to-bottom flowchart
+%% Open with Mermaid Live Editor or a Mermaid-compatible Markdown viewer.
+flowchart TD
+    S([START]) --> F{Saved JSON file exists?}
+    F -->|Yes| L[Load saved expense records]
+    F -->|No| E[Create empty record list]
+    L --> V{JSON data readable?}
+    V -->|Yes| M[Display main menu]
+    V -->|No| W[Show warning and use empty records]
+    W --> M
+    E --> M
+    M --> C{Choose an option}
+
+    C -->|Add expense| A1[Enter month and monthly allowance]
+    A1 --> A2{Month and allowance valid?}
+    A2 -->|No| AERR[Show validation message]
+    AERR --> A1
+    A2 -->|Yes| A3[Enter category, amount, date and description]
+    A3 --> A4{Expense details valid?}
+    A4 -->|No| AERR2[Show validation message]
+    AERR2 --> A3
+    A4 -->|Yes| A5[Add expense to selected month]
+    A5 --> A6{Add another expense?}
+    A6 -->|Yes| A3
+    A6 -->|No| A7[Save records to JSON]
+    A7 --> A8[Show save confirmation]
+    A8 --> R[Return to main menu]
+
+    C -->|View summary| B1[Select a month]
+    B1 --> B2{Records available?}
+    B2 -->|No| BERR[Display no records found]
+    BERR --> R
+    B2 -->|Yes| B3[Calculate total expenses, balance, usage percentage and category totals]
+    B3 --> B4[Display monthly summary and allowance suggestion]
+    B4 --> R
+
+    C -->|Edit or delete| D1[Select month and find an expense]
+    D1 --> D2{Expense found?}
+    D2 -->|No| DERR[Display expense not found]
+    DERR --> R
+    D2 -->|Yes| D3{Choose Edit or Delete}
+    D3 -->|Edit| D4[Enter updated expense details]
+    D4 --> D5{Updated details valid?}
+    D5 -->|No| DERR2[Show validation message]
+    DERR2 --> D4
+    D5 -->|Yes| D6[Update record and save JSON]
+    D6 --> D9[Show confirmation]
+    D3 -->|Delete| D7{Confirm deletion?}
+    D7 -->|Yes| D8[Delete expense and save JSON]
+    D7 -->|No / Cancel| R
+    D8 --> D9
+    D9 --> R
+
+    C -->|Invalid option| I[Show invalid option message]
+    I --> R
+    C -->|Exit| X([END])
+    R --> M
+
+    classDef terminal fill:#dff3e4,stroke:#23834a,color:#16452a,stroke-width:2px;
+    classDef process fill:#eaf2ff,stroke:#4776b8,color:#183653;
+    classDef decision fill:#fff2cc,stroke:#b8860b,color:#513d06;
+    classDef error fill:#fde8e7,stroke:#c0392b,color:#6a211b;
+    classDef return fill:#e8eaf6,stroke:#6672a5,color:#29345e;
+    class S,X terminal;
+    class L,E,M,A1,A3,A5,A7,A8,B1,B3,B4,D1,D4,D6,D8,D9 process;
+    class F,V,C,A2,A4,A6,B2,D2,D3,D5,D7 decision;
+    class W,AERR,AERR2,BERR,DERR,DERR2,I error;
+    class R return;
