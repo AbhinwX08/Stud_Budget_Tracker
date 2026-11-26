@@ -163,3 +163,33 @@ def analyze(record):
         "extra": overspend,
         "suggestion": round(suggestion, 2)
     }
+
+
+
+
+def show_record(record):
+    result = analyze(record)
+    print("\n" + "=" * 48)
+    print(f"EXPENSE SUMMARY — {record['month']}")
+    print("=" * 48)
+    print(f"Allowance:       ₹{record['allowance']:.2f}")
+    print(f"Total expenses:  ₹{result['total']:.2f}")
+    print(f"Remaining:       ₹{result['balance']:.2f}")
+    print(f"Balance %:       {result['savings_pct']:.2f}%")
+    print(f"Overspend:       ₹{result['extra']:.2f}")
+    print("Category breakdown:")
+    if result["category_totals"]:
+        for category, amount in sorted(result["category_totals"].items()):
+            print(f"  {category:<18} ₹{amount:.2f}")
+    else:
+        print("  (No expenses entered)")
+    print(f"Suggested next allowance: ₹{result['suggestion']:.2f}")
+    print("=" * 48)
+
+
+def view_records(records):
+    if not records:
+        print("No records yet. Add a month first.")
+        return
+    for record in sorted(records, key=lambda item: item.get("month", "")):
+        show_record(record)
