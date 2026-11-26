@@ -11,7 +11,7 @@ The supplied Milestone 1 report describes a student-budget problem, expense inpu
 Requires Python 3 (standard library only; Python 3.9+ recommended).
 
 ```bash
-python3 src/tracker.py
+python3 src/Tracker.py
 ```
 
 ## Menu

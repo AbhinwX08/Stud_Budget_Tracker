@@ -78,11 +78,11 @@ def add_month_record(records):
 
     if not valid_month(month):
         print("Invalid month. Use YYYY-MM (e.g. 2026-11).")
-        return
+        return False
 
     if any(item.get("month") == month for item in records):
         print("A record for this month already exists. Choose Edit/Delete from the menu.")
-        return
+        return False
 
     allowance = money("Monthly allowance (₹): ")
     entries = []
@@ -116,6 +116,7 @@ def add_month_record(records):
 
     save_records(records)
     print("Monthly record saved.")
+    return True
 
 
 def analyze(record):
@@ -193,3 +194,67 @@ def view_records(records):
         return
     for record in sorted(records, key=lambda item: item.get("month", "")):
         show_record(record)
+
+def edit_or_delete(records):
+    if not records:
+        print("No saved records to edit or delete.")
+        return
+    print("Available months:", ", ".join(r.get("month", "Unknown") for r in records))
+    month = input("Enter month to edit/delete: ").strip()
+    index = next((i for i, r in enumerate(records) if r.get("month") == month), None)
+    if index is None:
+        print("Record not found.")
+        return
+    print("1. Replace this month's record  2. Delete this month's record  3. Cancel")
+    choice = input("Choose (1-3): ").strip()
+    if choice == "1":
+        old_record = records[index]
+        records.pop(index)
+        if not add_month_record(records):
+            records.insert(index, old_record)
+            save_records(records)
+    elif choice == "2":
+        confirm = input(f"Delete {month}? Type YES to confirm: ").strip()
+        if confirm == "YES":
+            records.pop(index)
+            save_records(records)
+            print("Record deleted.")
+        else:
+            print("Deletion cancelled.")
+    elif choice == "3":
+        print("Cancelled.")
+    else:
+        print("Invalid option.")
+
+
+def main():
+    records = load_records()
+
+    while True:
+        print("\nStudent Budget Tracker")
+        print("1. Add monthly record")
+        print("2. View/analyze saved records")
+        print("3. Edit or delete a saved month")
+        print("4. Exit")
+
+        try:
+            choice = input("Choose (1-4): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGoodbye.")
+            break
+
+        if choice == "1":
+            add_month_record(records)
+        elif choice == "2":
+            view_records(records)
+        elif choice == "3":
+            edit_or_delete(records)
+        elif choice == "4":
+            print("Goodbye.")
+            break
+        else:
+            print("Invalid option.")
+
+
+if __name__ == "__main__":
+    main()
